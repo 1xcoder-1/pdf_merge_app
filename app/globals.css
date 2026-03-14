@@ -1,0 +1,223 @@
+:root {
+  --bg: #f4f7fb;
+  --ink: #111827;
+  --ink-soft: #42526b;
+  --card: rgba(255, 255, 255, 0.86);
+  --line: rgba(17, 24, 39, 0.12);
+  --accent: #ff5f2e;
+  --accent-2: #13a3ff;
+  --ok: #0f9d74;
+  --error: #d93025;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-sora), "Segoe UI", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 10% 10%, rgba(19, 163, 255, 0.26), transparent 35%),
+    radial-gradient(circle at 90% 15%, rgba(255, 95, 46, 0.24), transparent 32%),
+    linear-gradient(150deg, #edf2f8 0%, #fdfefe 44%, #eaf0f9 100%);
+  background-attachment: fixed;
+}
+
+.page-shell {
+  width: min(980px, 92vw);
+  margin: 3.5rem auto;
+  padding: 2rem;
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 24px;
+  backdrop-filter: blur(8px);
+  box-shadow:
+    0 25px 60px rgba(29, 48, 88, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.hero {
+  margin-bottom: 1.5rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #064c75;
+  background: rgba(19, 163, 255, 0.14);
+  border: 1px solid rgba(19, 163, 255, 0.3);
+  border-radius: 999px;
+  padding: 0.5rem 0.75rem;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.08;
+  margin: 1rem 0 0.6rem;
+}
+
+.hero p {
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+.dropzone {
+  margin-top: 1.75rem;
+  border: 1.5px dashed rgba(17, 24, 39, 0.23);
+  border-radius: 18px;
+  padding: 1.4rem;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.85), rgba(245, 249, 255, 0.85));
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.dropzone.active {
+  border-color: var(--accent-2);
+  box-shadow: 0 0 0 4px rgba(19, 163, 255, 0.18);
+  transform: translateY(-1px);
+}
+
+.drop-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.pick-btn {
+  cursor: pointer;
+  border: 0;
+  border-radius: 12px;
+  color: white;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--accent) 0%, #ff7e47 100%);
+  padding: 0.7rem 1rem;
+  box-shadow: 0 8px 20px rgba(255, 95, 46, 0.35);
+}
+
+.hint {
+  margin-top: 0.8rem;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}
+
+.list {
+  margin-top: 1.25rem;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.75rem 0.85rem;
+  background: white;
+}
+
+.item small {
+  color: var(--ink-soft);
+}
+
+.controls {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.controls button {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: #fff;
+  cursor: pointer;
+  color: var(--ink);
+}
+
+.controls button:hover {
+  border-color: rgba(17, 24, 39, 0.5);
+}
+
+.actions {
+  margin-top: 1.3rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.actions button,
+.actions a {
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 0.93rem;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0.72rem 1rem;
+}
+
+.merge-btn {
+  border: 0;
+  color: white;
+  background: linear-gradient(130deg, #0b84d3, #2eb0ff);
+  box-shadow: 0 8px 22px rgba(11, 132, 211, 0.28);
+}
+
+.merge-btn[disabled] {
+  cursor: not-allowed;
+  opacity: 0.48;
+  box-shadow: none;
+}
+
+.download-btn {
+  color: white;
+  background: linear-gradient(135deg, #0b9f72 0%, #27bc8f 100%);
+}
+
+.status {
+  margin-top: 0.9rem;
+  font-size: 0.93rem;
+}
+
+.status.error {
+  color: var(--error);
+}
+
+.status.ok {
+  color: var(--ok);
+}
+
+@media (max-width: 640px) {
+  .page-shell {
+    margin: 1.2rem auto;
+    padding: 1.2rem;
+    border-radius: 18px;
+  }
+
+  .hero h1 {
+    margin-top: 0.8rem;
+  }
+
+  .item {
+    grid-template-columns: 1fr;
+  }
+}
